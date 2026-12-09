@@ -1,0 +1,6 @@
+s=0 E=1 b=64: PASS hits:1483 misses:1 evictions:0
+s=0 E=2 b=0: PASS hits:366 misses:1118 evictions:1116
+s=1 E=1 b=63: PASS hits:1482 misses:2 evictions:0
+s=3 E=5 b=4: PASS hits:366 misses:1118 evictions:1078
+s=9 E=16 b=7: PASS hits:366 misses:1118 evictions:0
+s=4 E=3 b=0: PASS hits:366 misses:1118 evictions:1070

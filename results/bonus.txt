@@ -1,0 +1,21 @@
+Bonus: Testing cache reverse-engineering
+Running ./test-solver -q -i 24300200009
+Step 1: Checking solver.o and solver.c
+Step 2: Running ./solver on the practice caches of 24300200009
+
+slot cache                            answer                             probes  result
+0    b=6 s=4 E=2  LRU    wa=1         b=6 s=4 E=2  LRU    wa=1             1650  ok
+1    b=7 s=2 E=5  LRU    wa=0         b=7 s=2 E=5  LRU    wa=0             5023  ok
+2    b=4 s=4 E=2  FIFO   wa=0         b=4 s=4 E=2  FIFO   wa=0             1648  ok
+3    b=6 s=3 E=8  FIFO   wa=1         b=6 s=3 E=8  FIFO   wa=1            15198  ok
+4    b=5 s=4 E=16 RANDOM wa=1         b=5 s=4 E=16 RANDOM wa=1            79151  ok
+5    b=7 s=9 E=2  RANDOM wa=0         b=7 s=9 E=2  RANDOM wa=0             3091  ok
+6    b=5 s=9 E=1  -      wa=0         b=5 s=9 E=1  -      wa=0             1317  ok
+7    b=4 s=7 E=1  -      wa=1         b=4 s=7 E=1  -      wa=1             1028  ok
+
+Geometry (b, s, E) right: 8/8
+Write-allocate right (with geometry): 8/8
+Policy right (with geometry, E > 1): 6/6
+What the solver printed is in solver.out.0 .. solver.out.7
+
+Reverse-engineering       10.0        10

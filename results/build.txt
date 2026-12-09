@@ -1,0 +1,10 @@
+gcc -g -Wall -Werror -fsigned-char -o csim csim.c cachelab.c -lm
+gcc -g -Wall -Werror -fsigned-char -o test-csim test-csim.c
+gcc -g -Wall -Werror -fsigned-char -O0 -c trans.c
+gcc -g -Wall -Werror -fsigned-char -o test-trans test-trans.c perf.c cachelab.c trans.o
+gcc -g -Wall -Werror -fsigned-char -O0 -o tracegen tracegen.c trans.o cachelab.c
+gcc -g -Wall -Werror -fsigned-char -O0 -c mul.c
+gcc -g -Wall -Werror -fsigned-char -o test-mul test-mul.c perf.c cachelab.c mul.o
+gcc -g -Wall -Werror -fsigned-char -O0 -o tracegen-mul tracegen-mul.c mul.o cachelab.c
+gcc -g -Wall -Werror -fsigned-char -O2 -fno-stack-protector -c solver.c
+gcc -g -Wall -Werror -fsigned-char -O2 -fno-stack-protector -o solver solver.o libsolve.c
